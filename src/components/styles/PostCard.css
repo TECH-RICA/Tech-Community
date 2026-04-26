@@ -1,0 +1,395 @@
+/* Post Card Container */
+.post-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.post-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transform: translateY(-2px);
+}
+
+/* Post Header */
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.post-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.post-user-info {
+  flex: 1;
+}
+
+.post-user-name {
+  font-weight: bold;
+  color: #000000;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.post-timestamp {
+  font-size: 12px;
+  color: #666666;
+}
+
+/* Post Body */
+.post-body {
+  margin-bottom: 20px;
+}
+
+.post-content {
+  color: #000000;
+  line-height: 1.6;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+
+/* Code Block Styles */
+.code-block {
+  background-color: #1e1e1e;
+  border-radius: 12px;
+  padding: 16px;
+  margin: 16px 0;
+  overflow-x: auto;
+}
+
+.code-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333333;
+  color: #9e9e9e;
+}
+
+.code-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+.code-pre {
+  margin: 0;
+  font-family: 'Courier New', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+}
+
+.code-content {
+  color: #d4d4d4;
+  font-family: inherit;
+}
+
+/* Post Image */
+.post-image {
+  width: 100%;
+  height: 256px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-top: 16px;
+}
+
+/* Post Actions */
+.post-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #f0f0f0;
+}
+
+.action-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: none;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 6px 12px;
+  border-radius: 8px;
+}
+
+/* Like Button */
+.like-btn {
+  color: #666666;
+}
+
+.like-btn:hover {
+  color: #ef4444;
+  background-color: #fef2f2;
+}
+
+.like-btn.liked {
+  color: #ef4444;
+}
+
+.like-btn.liked:hover {
+  background-color: #fef2f2;
+}
+
+/* Comment Button */
+.comment-btn {
+  color: #666666;
+}
+
+.comment-btn:hover {
+  color: #4caf50;
+  background-color: #e8f5e9;
+}
+
+/* Share Button */
+.share-btn {
+  color: #666666;
+}
+
+.share-btn:hover {
+  color: #4caf50;
+  background-color: #e8f5e9;
+}
+
+/* Responsive Design */
+
+/* Tablet */
+@media (max-width: 768px) {
+  .post-card {
+    padding: 16px;
+    width: auto;
+    margin: 0 12px 20px 12px;
+    border-radius: 12px;
+  }
+
+  .post-avatar {
+    width: 40px;
+    height: 40px;
+  }
+
+  .post-user-name {
+    font-size: 15px;
+  }
+
+  .post-content {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .post-image {
+    height: 200px;
+  }
+
+  .post-actions {
+    gap: 16px;
+  }
+
+  .action-btn {
+    gap: 6px;
+    font-size: 13px;
+    padding: 4px 10px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .post-card {
+    padding: 12px;
+    width: auto;
+    margin: 0 8px 12px 8px;
+  }
+
+  .post-header {
+    gap: 10px;
+  }
+
+  .post-avatar {
+    width: 36px;
+    height: 36px;
+  }
+
+  .post-user-name {
+    font-size: 14px;
+  }
+
+  .post-timestamp {
+    font-size: 10px;
+  }
+
+  .post-content {
+    font-size: 13px;
+  }
+
+  .post-image {
+    height: 160px;
+  }
+
+  .code-block {
+    padding: 12px;
+  }
+
+  .code-pre {
+    font-size: 10px;
+  }
+
+  .post-actions {
+    gap: 8px;
+    justify-content: space-around;
+  }
+
+  .action-btn {
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px;
+    flex: 1;
+  }
+
+  .action-btn span {
+    font-size: 12px;
+  }
+
+  .action-btn svg {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 380px) {
+  .post-card {
+    padding: 10px;
+  }
+
+  .post-header {
+    gap: 8px;
+  }
+
+  .post-avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .post-content {
+    font-size: 12px;
+  }
+
+  .post-actions {
+    gap: 4px;
+  }
+
+  .action-btn {
+    padding: 6px;
+  }
+}
+
+/* Desktop Optimization */
+@media (min-width: 1025px) {
+  .post-card {
+    max-width: 750px;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.post-card {
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-btn.liked svg {
+  animation: heartbeat 0.3s ease-in-out;
+}
+
+/* Accessibility */
+.action-btn:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+}
+
+.post-avatar:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+}
+
+/* Hover Effects */
+.action-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(76, 175, 80, 0.1);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.action-btn:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Scrollbar Styling for Code Block */
+.code-block::-webkit-scrollbar {
+  height: 6px;
+}
+
+.code-block::-webkit-scrollbar-track {
+  background: #2d2d2d;
+  border-radius: 3px;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+  background: #666666;
+  border-radius: 3px;
+}
+
+.code-block::-webkit-scrollbar-thumb:hover {
+  background: #888888;
+}

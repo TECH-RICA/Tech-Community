@@ -1,0 +1,479 @@
+/* Dashboard Layout */
+.dashboard-container {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* Main Content Area */
+.dashboard-main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.post-creation{
+    width: 100%;
+}
+.posts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Sidebar */
+.dashboard-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Widget Cards */
+.widget-card {
+  background: white;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.widget-card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.widget-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.widget-icon {
+  width: 20px;
+  height: 20px;
+}
+
+.widget-icon-violet {
+  color: #9c27b0;
+}
+
+.widget-icon-green {
+  color: #4caf50;
+}
+
+.widget-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #000000;
+  margin: 0;
+}
+
+/* Questions List */
+.questions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.question-item {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 8px;
+  border-radius: 8px;
+}
+
+.question-item:hover {
+  background-color: #f5f5f5;
+  transform: translateX(4px);
+}
+
+.question-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  transition: color 0.2s ease;
+}
+
+.question-item:hover .question-title {
+  color: #4caf50;
+}
+
+.question-stats {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: #666666;
+}
+
+/* Widget Button */
+.widget-button {
+  width: 100%;
+  margin-top: 16px;
+  padding: 8px;
+  background: transparent;
+  border: none;
+  font-size: 12px;
+  font-weight: 600;
+  color: #9c27b0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.widget-button:hover {
+  text-decoration: underline;
+  background-color: #f5f5f5;
+}
+
+/* Recommendations List */
+.recommendations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recommendation-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.recommendation-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #f0f0f0;
+  flex-shrink: 0;
+}
+
+.recommendation-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.recommendation-name {
+  font-size: 14px;
+  font-weight: bold;
+  color: #000000;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recommendation-skills {
+  font-size: 11px;
+  color: #666666;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.follow-btn {
+  padding: 4px 12px;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.follow-btn:hover {
+  background-color: #45a049;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+}
+
+/* News Widget */
+.news-widget {
+  background: linear-gradient(135deg, #1e1e1e 0%, #2d2d2d 100%);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+.news-widget:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transform: translateY(-2px);
+}
+
+.news-widget-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 16px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.news-item {
+  border-left: 2px solid #4caf50;
+  padding-left: 12px;
+  transition: all 0.2s ease;
+}
+
+.news-item:hover {
+  border-left-width: 3px;
+  padding-left: 11px;
+}
+
+.news-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.news-time {
+  font-size: 11px;
+  color: #9e9e9e;
+}
+
+/* Responsive Design */
+
+/* Tablet Landscape (1024px) */
+@media (min-width: 1024px) {
+  .dashboard-container {
+    grid-template-columns: 2fr 1fr;
+    gap: 32px;
+  }
+  
+  .dashboard-main {
+    gap: 24px;
+  }
+}
+
+/* Tablet Portrait (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .dashboard-container {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 16px;
+  }
+  
+  .dashboard-sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+  
+  .news-widget {
+    grid-column: span 2;
+  }
+}
+
+/* Mobile (480px - 767px) */
+@media (max-width: 767px) {
+  .dashboard-container {
+    padding: 12px;
+    gap: 20px;
+  }
+  
+  .dashboard-main {
+    gap: 20px;
+  }
+  
+  .posts-list {
+    gap: 20px;
+  }
+  
+  .widget-card {
+    padding: 16px;
+  }
+  
+  .widget-title {
+    font-size: 16px;
+  }
+  
+  .question-title {
+    font-size: 13px;
+  }
+  
+  .recommendation-name {
+    font-size: 13px;
+  }
+  
+  .news-widget {
+    padding: 16px;
+  }
+  
+  .news-widget-title {
+    font-size: 16px;
+  }
+}
+
+/* Small Mobile (below 480px) */
+@media (max-width: 480px) {
+  .dashboard-container {
+    padding: 8px;
+    gap: 16px;
+  }
+  
+  .dashboard-sidebar {
+    gap: 16px;
+  }
+  
+  .widget-card,
+  .news-widget {
+    padding: 12px;
+    border-radius: 12px;
+  }
+  
+  .widget-title,
+  .news-widget-title {
+    font-size: 15px;
+  }
+  
+  .question-item {
+    padding: 6px;
+  }
+  
+  .question-title {
+    font-size: 12px;
+  }
+  
+  .question-stats {
+    font-size: 10px;
+    gap: 6px;
+  }
+  
+  .recommendation-item {
+    gap: 8px;
+  }
+  
+  .recommendation-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .recommendation-name {
+    font-size: 12px;
+  }
+  
+  .recommendation-skills {
+    font-size: 10px;
+  }
+  
+  .follow-btn {
+    padding: 3px 10px;
+    font-size: 9px;
+  }
+  
+  .news-title {
+    font-size: 12px;
+  }
+  
+  .widget-button {
+    font-size: 11px;
+    margin-top: 12px;
+  }
+}
+
+/* Desktop Large (above 1280px) */
+@media (min-width: 1281px) {
+  .dashboard-container {
+    max-width: 1400px;
+    padding: 24px;
+  }
+  
+  .dashboard-main {
+    gap: 28px;
+  }
+  
+  .widget-card,
+  .news-widget {
+    padding: 24px;
+  }
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.widget-card,
+.news-widget,
+.posts-list > * {
+  animation: fadeIn 0.4s ease-out;
+}
+
+/* Accessibility */
+.follow-btn:focus-visible,
+.widget-button:focus-visible,
+.question-item:focus-visible {
+  outline: 2px solid #4caf50;
+  outline-offset: 2px;
+}
+
+/* Hover Effects */
+.question-item {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.follow-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+.follow-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.follow-btn:hover::before {
+  width: 100%;
+  height: 100%;
+}
+
+/* Custom Scrollbar */
+.dashboard-sidebar::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 3px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb {
+  background: #4caf50;
+  border-radius: 3px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb:hover {
+  background: #45a049;
+}

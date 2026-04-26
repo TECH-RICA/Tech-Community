@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #0F172A;
+  --color-accent-cyan: #06B6D4;
+  --color-accent-violet: #8B5CF6;
+  --color-background: #F8FAFC;
+  --color-text-primary: #1E293B;
+  --color-text-secondary: #64748B;
+}
+
+:root {
+  --text: #1e293b;
+  --text-h: #0f172a;
+  --bg: #f8fafc;
+  --border: #e2e8f0;
+  --code-bg: #1e293b;
+  --accent: #06b6d4;
+  
+  --sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+}
+
+@layer base {
+  body {
+    @apply bg-background text-text-primary;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-primary;
+  }
+}
+
+.vs-code-block {
+  @apply bg-[#1E1E1E] text-[#D4D4D4] p-4 rounded-lg font-mono text-sm overflow-x-auto border border-slate-800 shadow-lg;
+}
+
+.pill {
+  @apply px-3 py-1 rounded-full text-xs font-medium transition-colors;
+}
+
+.pill-cyan {
+  @apply bg-cyan-100 text-cyan-700 hover:bg-cyan-200;
+}
+
+.pill-violet {
+  @apply bg-violet-100 text-violet-700 hover:bg-violet-200;
+}
+
+.pill-slate {
+  @apply bg-slate-100 text-slate-700 hover:bg-slate-200;
+}
+
+.card {
+  @apply bg-white border border-slate-200 rounded-xl p-4 shadow-sm hover:shadow-md transition-shadow;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-lg font-medium transition-all active:scale-95 disabled:opacity-50 disabled:pointer-events-none;
+}
+
+.btn-primary {
+  @apply bg-primary text-white hover:bg-slate-800;
+}
+
+.btn-cyan {
+  @apply bg-accent-cyan text-white hover:bg-cyan-600;
+}
+
+.btn-violet {
+  @apply bg-accent-violet text-white hover:bg-violet-600;
+}
+
+.btn-ghost {
+  @apply bg-transparent hover:bg-slate-100 text-text-secondary;
+}

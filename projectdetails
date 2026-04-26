@@ -1,0 +1,148 @@
+This is a comprehensive response that translates your System Documentation into a modern User Interface Design for TechConnect.
+I have designed the core pages using the tech stack you mentioned (React + Tailwind CSS) to create a clean, functional, and community-driven interface.
+
+Design System & Visual Guidelines
+Before diving into the pages, here is the design language applied to the UI:
+    • Design Theme: Clean, modern, focus on developer utility.
+    • Color Palette:
+        ◦ Primary: #0F172A (Slate/Dark Indigo) for navigation and core structure.
+        ◦ Accent: #06B6D4 (Cyan) and #8B5CF6 (Violet) for CTA buttons and interactions.
+        ◦ Background: #F8FAFC (Light Gray/White) for content areas.
+        ◦ Text: #1E293B (Primary Text), #64748B (Secondary Text).
+        ◦ Syntax: Inspired by popular dark editors (VS Code) for code snippets.
+    • Typography: Sans-serif (e.g., Inter or Roboto). Clean and highly readable.
+    • UI Components: Rounded corners (6px-12px), clear separators, interactive states (hover/focus).
+
+Screen 1: Dashboard / Main Feed (4.3 Social Feed)
+This is the central landing page after login, providing an overview of recent community activity and access to all key modules. It is the core "Facebook" style element.
+1. Page Layout (Standard 3-Column Layout)
+    • Left Sidebar: Navigation and Filters.
+        ◦ Main Menu: Home (Feed), Explore (Q&A), Projects, Messages, Profile, Hackathons
+        ◦ My Projects (list of projects the user is collaborating on).
+    • Center Column: Personalized Social Feed.
+        ◦ "What’s on your mind / Share code?" Input area.
+        ◦ List of posts (text, images, embedded code snippets).
+    • Right Sidebar: Widgets.
+        ◦ Top Questions (Community Q&A updates).
+        ◦ Recommended to Follow (Users with similar skills).
+        ◦ Tech News/Announcements.
+    • Navbar: Search Bar
+        ◦ Profile picture, Name 
+2. Key Components (Dash & Feed)
+    • Navbar(Shared Navbar from page 1): Search Bar
+        ◦ Profile picture, Name
+    • Feed Post Component:
+        ◦ User Avatar & Name (linked to profile).
+        ◦ Timestamp.
+        ◦ Post Content (text/media).
+        ◦ Code Snippet (rendered within a stylized VS Code-like editor block).
+        ◦ Interaction Buttons: Like (Heart icon), Comment (Message icon), Share.
+    • Create Post Input:
+        ◦ Large text area.
+        ◦ Small icon tray at the bottom: Add Image/Video, Add Code Snippet {/}, Mention User @.
+        ◦ "Post" Button (Accent Color: Cyan).
+
+Screen 2: User Profile (4.1 User Management)
+The user’s personal homepage. This is the "LinkedIn" style portfolio element, showcasing skills, experience, and contributions.
+1. Page Layout (Hybrid Layout)
+    • Header Section: (Full width)
+        ◦ Banner Image (subtle gradient or tech pattern).
+        ◦ Profile Picture (large, rounded).
+        ◦ Name, Job Title/Education, Location.
+        ◦ Call to Action (CTA) buttons: "Follow" and "Message."
+    • Left Column (About & Meta):
+        ◦ "About Me" text block.
+        ◦ Experience Level (Beginner, Intermediate, Senior).
+        ◦ Skills (Tags): List of clickable tech stack tags (React, PostgreSQL, AWS).
+        ◦ Reputation Score (Points and Badges—Phase 2 ready).
+    • Main Column (Content Tabs):
+        ◦ Tab Navigation: Overview (Pinned items), Projects, Posts, Q&A, Experience/Resume.
+        ◦ Content Area below tabs showing the relevant items.
+2. Key Components (Profile)
+    • Skill Tags: Clean, pill-shaped design with a subtle hover effect (bg-slate-100 with text-slate-700).
+    • Project Card (Portfolio View):
+        ◦ Project Title (clickable link).
+        ◦ Short Description.
+        ◦ Tech Stack used (small tags).
+        ◦ GitHub/Live Demo links.
+        ◦ Member avatars.
+
+Screen 3: Community Q&A / Explore (4.2 Q&A Module)
+The knowledge-sharing hub. This is the "Stack Overflow" style element.
+1. Page Layout
+    • Left Sidebar: (Shared Navigation from Screen 1).
+    • Main Column (Q&A):
+        ◦ Header: Title "Top Questions," "Newest Questions," "Unanswered" tabs.
+        ◦ "Ask a Question" Button (Large, Accent Color: Violet).
+        ◦ List of Questions.
+    • Right Sidebar: (Widgets).
+        ◦ Hot Tags (Most active tags: AI, Tailwind, Node).
+        ◦ Top Contributors this week (showing user points).
+2. Key Components (Q&A)
+    • Question Listing Card:
+        ◦ Left Block (Votes/Answers): (Similar to SO design but cleaner).
+            ▪ X Votes (Number).
+            ▪ Y Answers (Number, highlighted green if an answer is accepted).
+            ▪ Z Views.
+        ◦ Main Block:
+            ▪ Question Title (linked).
+            ▪ A 1-2 line snippet of the description.
+            ▪ Associated Tags (Pills).
+            ▪ "Asked by" user info and timestamp.
+    • Single Question Page (Detail View):
+        ◦ The Main Question text block.
+        ◦ Code Snippets (with syntax highlighting).
+        ◦ Voting buttons (Up/Down arrows next to the question and all answers).
+        ◦ Answers Section.
+        ◦ "Accepted Answer" (indicated by a large green checkmark).
+
+Screen 4: Project Collaboration Dashboard (4.4 Project Module ⭐)
+This is the workspace for managing and collaborating on specific tech projects.
+1. Page Layout (Two-Column, Focus Mode)
+    • Project Header:
+        ◦ Project Title (e.g., "AI Chatbot Prototype").
+        ◦ Short Description.
+        ◦ Links: GitHub Icon (clickable), Demo Icon (clickable).
+        ◦ Primary CTA: "Join Team" or "Invite Member."
+    • Left Column (Team & Management):
+        ◦ Team Members: (List with avatars and designated roles—e.g., Jane Doe: Backend Dev).
+        ◦ Project Files (Access to relevant files hosted on Supabase).
+    • Main Column (Activity & Communication):
+        ◦ Project Update Feed: (Posts related only to this project—milestones, new releases, roadblocks).
+        ◦ Internal Discussion / Project Chat: A real-time chat interface (Socket.IO powered) integrated directly into the page, allowing team members to communicate without leaving the project context.
+2. Key Components (Projects)
+    • Member Role Badge: A color-coded tag next to team members identifying their specific contribution (#fbbf24 for Designer, #4ade80 for Backend, #60a5fa for Frontend).
+    • Real-time Chat Component: A condensed version of the main messaging system embedded into the project dashboard.
+
+Screen 5: Messaging (4.5 Messaging System)
+The central communication hub, combining private DMs and group/project chats. Powered by Socket.IO.
+1. Page Layout (Modern Chat Client Layout)
+    • Left Sidebar: (System navigation).
+    • Center Column (Conversation List):
+        ◦ Search Bar (for finding contacts).
+        ◦ Tabs: Direct Messages, Groups (Project Teams).
+        ◦ List of Conversations (Avatar, Name, last message snippet, timestamp, online/offline status indicator).
+    • Main Column (Chat Window):
+        ◦ Header: Avatar, Name (clickable to profile), status (Active now).
+        ◦ Scrollable Chat Area (Messages sent/received, with text and potentially media/links).
+        ◦ Input Field: Text box, emoji selector, file attachment icon (+), and "Send" button.
+2. Key Components (Messaging)
+    • Real-time Status Indicator: A green dot on user avatars indicates they are currently online.
+    • Message Bubble: Different styles for "Sent" vs. "Received" messages to differentiate participants.
+
+Common Layout Components
+These elements are shared across most pages on the platform:
+1. Top Navigation Bar (The Header)
+    • TechConnect Logo (Linked to Home/Dashboard).
+    • Search Bar (A persistent search field at the top, linked to the search module. Includes a dropdown to filter by "Users, Projects, Questions").
+    • Right Side Icons:
+        ◦ Notifications (Bell icon with badge showing unread count).
+        ◦ Messages (Inbox icon with badge showing unread count).
+        ◦ User Avatar Dropdown (Clicking this opens a menu: View Profile, Account Settings, Log Out).
+2. Left Navigation Sidebar
+This remains mostly static as the primary navigation tool:
+    • Home (Dashboard/Feed)
+    • Q&A (Knowledge Hub)
+    • Projects (Collaboration Hub)
+    • Messages (Communication Hub)
+    • Profile (Portfolio Hub)
