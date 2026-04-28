@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSphere | Navigation Flow Ecosystem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-glow: rgba(16, 185, 129, 0.3);
+            --primary-dark: #059669;
+            --bg-main: #0a0c12;
+            --bg-card: rgba(30, 41, 59, 0.5);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --font-outfit: 'Outfit', sans-serif;
+            --font-inter: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-outfit);
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.05) 0%, transparent 40%);
+        }
+
+        /* Navbar */
+        .navbar {
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+
+        .nav-tag {
+            background: var(--primary-glow);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 99px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid var(--primary);
+        }
+
+        /* Canvas & Flow */
+        .flow-container {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+            position: relative;
+        }
+
+        .header-section {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .header-section h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1rem;
+        }
+
+        .header-section p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .flow-canvas {
+            display: flex;
+            flex-direction: column;
+            gap: 6rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Flow Node */
+        .flow-node {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+        }
+
+        .flow-node.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .flow-node:nth-child(even) {
+            direction: rtl;
+        }
+
+        .flow-node:nth-child(even) .node-content {
+            direction: ltr;
+        }
+
+        .node-info {
+            padding: 2rem;
+        }
+
+        .node-number {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .node-info h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .node-info p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+        }
+
+        .feature-pills {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .pill {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            padding: 0.5rem 1rem;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        /* Node Preview Card (The "Page") */
+        .node-preview {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 2rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(20px);
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+            overflow: hidden;
+        }
+
+        .node-preview:hover {
+            transform: scale(1.02);
+            border-color: var(--primary);
+        }
+
+        .preview-header {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .preview-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #334155;
+        }
+
+        .preview-dot.green { background: #10b981; }
+
+        /* Mock UI Elements */
+        .mock-hero {
+            height: 120px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), transparent);
+            border-radius: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+        }
+
+        .mock-form {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .mock-input {
+            height: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 0.75rem;
+            border: 1px solid var(--border);
+        }
+
+        .mock-btn {
+            height: 40px;
+            background: var(--primary);
+            border-radius: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .mock-social-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .mock-user-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 1rem;
+            text-align: center;
+        }
+
+        .mock-avatar {
+            width: 40px;
+            height: 40px;
+            background: #334155;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+        }
+
+        /* SVG Connections */
+        .flow-arrows {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .connector-path {
+            fill: none;
+            stroke: var(--primary);
+            stroke-width: 2;
+            stroke-dasharray: 8 8;
+            opacity: 0.3;
+            animation: flowDash 20s linear infinite;
+        }
+
+        @keyframes flowDash {
+            to { stroke-dashoffset: -200; }
+        }
+
+        .arrow-head {
+            fill: var(--primary);
+        }
+
+        /* Custom Styles for each preview */
+        .auth-toggle {
+            display: flex;
+            background: rgba(0,0,0,0.2);
+            padding: 0.25rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .auth-toggle div {
+            flex: 1;
+            text-align: center;
+            padding: 0.4rem;
+            font-size: 0.8rem;
+            border-radius: 0.5rem;
+        }
+        .auth-toggle div.active { background: var(--primary); color: #000; }
+
+        .profile-setup-preview {
+            text-align: center;
+        }
+        .large-avatar-mock {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-glow);
+            border: 2px dashed var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .social-skip-btn {
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-decoration: underline;
+            cursor: pointer;
+        }
+
+        @media (max-width: 968px) {
+            .flow-node {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                direction: ltr !important;
+            }
+            .flow-arrows { display: none; }
+        }
+
+        /* Success State */
+        .success-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="#" class="logo">TechSphere</a>
+        <div class="nav-tag">Ecosystem Navigation Map</div>
+    </nav>
+
+    <div class="flow-container">
+        <div class="header-section">
+            <h1>User Journey Architecture</h1>
+            <p>Visualizing the seamless transition from initial discovery to community immersion in the TechSphere galaxy.</p>
+        </div>
+
+        <!-- SVG Flow Lines (Abstract representation) -->
+        <svg class="flow-arrows" viewBox="0 0 1400 2000">
+            <defs>
+                <marker id="arrow" markerWidth="10" markerHeight="10" refX="0" refY="3" orientation="auto" markerUnits="strokeWidth">
+                    <path d="M0,0 L0,6 L9,3 z" class="arrow-head" />
+                </marker>
+            </defs>
+            <!-- Paths will be drawn behind nodes -->
+            <path class="connector-path" d="M700,250 C700,400 700,400 700,550" marker-end="url(#arrow)" />
+            <path class="connector-path" d="M700,850 C700,1000 700,1000 700,1150" marker-end="url(#arrow)" />
+        </svg>
+
+        <div class="flow-canvas">
+            
+            <!-- STEP 1: HOME -->
+            <div class="flow-node" id="node1">
+                <div class="node-info">
+                    <span class="node-number">01 / Entry</span>
+                    <h2>The Landing Zone</h2>
+                    <p>Where the curiosity begins. Our home page focuses on immediate value propositions and a friction-less call to action.</p>
+                    <div class="feature-pills">
+                        <span class="pill">Value Props</span>
+                        <span class="pill">Live Demo</span>
+                        <span class="pill">Primary CTA</span>
+                    </div>
+                </div>
+                <div class="node-preview">
+                    <div class="preview-header">
+                        <div class="preview-dot green"></div>
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot"></div>
+                    </div>
+                    <div class="mock-hero">TechSphere Landing</div>
+                    <div style="height: 15px; width: 80%; background: rgba(255,255,255,0.1); margin-bottom: 10px; border-radius: 4px;"></div>
+                    <div style="height: 15px; width: 60%; background: rgba(255,255,255,0.1); margin-bottom: 20px; border-radius: 4px;"></div>
+                    <div class="mock-btn" style="width: 120px; margin: 0 auto;"></div>
+                </div>
+            </div>
+
+            <!-- STEP 2: AUTH -->
+            <div class="flow-node" id="node2">
+                <div class="node-info">
+                    <span class="node-number">02 / Gateway</span>
+                    <h2>Authentication Hub</h2>
+                    <p>A unified interface for Registration and Login. We prioritize speed with Google OAuth and clear validation feedback.</p>
+                    <div class="feature-pills">
+                        <span class="pill">Google OAuth</span>
+                        <span class="pill">Form Validation</span>
+                        <span class="pill">Secure Auth</span>
+                    </div>
+                </div>
+                <div class="node-preview">
+                    <div class="preview-header">
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot green"></div>
+                        <div class="preview-dot"></div>
+                    </div>
+                    <div class="auth-toggle">
+                        <div class="active">Register</div>
+                        <div>Login</div>
+                    </div>
+                    <div class="mock-form">
+                        <div class="mock-input"></div>
+                        <div class="mock-input"></div>
+                        <div class="mock-input"></div>
+                        <div class="mock-btn"></div>
+                    </div>
+                    <div style="text-align: center; margin-top: 1rem; font-size: 0.7rem; color: var(--text-muted);">— or continue with —</div>
+                    <div class="mock-input" style="margin-top: 0.5rem; display: flex; align-items: center; justify-content: center; font-size: 0.8rem;">G Google</div>
+                </div>
+            </div>
+
+            <!-- STEP 3: PROFILE SETUP -->
+            <div class="flow-node" id="node3">
+                <div class="node-info">
+                    <span class="node-number">03 / Identity</span>
+                    <h2>Profile Workshop</h2>
+                    <p>Post-registration, users define their professional persona. This step ensures high-quality interactions across the platform.</p>
+                    <div class="feature-pills">
+                        <span class="pill">Avatar Upload</span>
+                        <span class="pill">Username Claim</span>
+                        <span class="pill">Skill Tags</span>
+                    </div>
+                </div>
+                <div class="node-preview">
+                    <div class="preview-header">
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot green"></div>
+                    </div>
+                    <div class="profile-setup-preview">
+                        <div class="large-avatar-mock">📷</div>
+                        <div class="mock-input" style="width: 70%; margin: 0 auto 1rem;"></div>
+                        <div class="mock-input" style="width: 50%; margin: 0 auto 1.5rem;"></div>
+                        <div class="mock-btn" style="width: 100%;">Complete Setup</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 4: SOCIAL CONNECT -->
+            <div class="flow-node" id="node4">
+                <div class="node-info">
+                    <span class="node-number">04 / Connectivity</span>
+                    <h2>Social Discovery</h2>
+                    <p>The final layer of onboarding. Users join relevant spheres and connect with peers to populate their initial feed.</p>
+                    <div class="feature-pills">
+                        <span class="pill">Group Matching</span>
+                        <span class="pill">Smart Suggestions</span>
+                        <span class="pill">Skip & Fly</span>
+                    </div>
+                </div>
+                <div class="node-preview">
+                    <div class="preview-header">
+                        <div class="preview-dot green"></div>
+                        <div class="preview-dot"></div>
+                        <div class="preview-dot"></div>
+                    </div>
+                    <div style="font-size: 0.8rem; margin-bottom: 1rem; font-weight: 600;">People you might know</div>
+                    <div class="mock-social-grid">
+                        <div class="mock-user-card">
+                            <div class="mock-avatar"></div>
+                            <div style="height: 10px; width: 60%; background: rgba(255,255,255,0.1); margin: 0 auto;"></div>
+                        </div>
+                        <div class="mock-user-card">
+                            <div class="mock-avatar"></div>
+                            <div style="height: 10px; width: 60%; background: rgba(255,255,255,0.1); margin: 0 auto;"></div>
+                        </div>
+                    </div>
+                    <div class="mock-btn" style="margin-top: 1.5rem;">Finish Onboarding</div>
+                    <div class="social-skip-btn" style="text-align: center;">Skip for now</div>
+                </div>
+            </div>
+
+            <!-- STEP 5: DASHBOARD -->
+            <div class="flow-node" id="node5">
+                <div class="node-info">
+                    <span class="node-number">05 / Success</span>
+                    <h2>The Cosmos (Dashboard)</h2>
+                    <p>Welcome to the core experience. A personalized dashboard showing real-time updates, active projects, and trending tech.</p>
+                    <div class="feature-pills">
+                        <span class="pill">Smart Feed</span>
+                        <span class="pill">Active Projects</span>
+                        <span class="pill">Direct Messages</span>
+                    </div>
+                </div>
+                <div class="node-preview" style="border-color: var(--primary);">
+                    <div class="preview-header">
+                        <div class="preview-dot green"></div>
+                        <div class="preview-dot green"></div>
+                        <div class="preview-dot green"></div>
+                    </div>
+                    <div class="success-badge">✨ You're in!</div>
+                    <div style="display: flex; gap: 1rem; height: 100px;">
+                        <div style="flex: 2; background: rgba(16, 185, 129, 0.1); border-radius: 0.5rem; border: 1px solid var(--primary-glow);"></div>
+                        <div style="flex: 1; background: rgba(255,255,255,0.05); border-radius: 0.5rem;"></div>
+                    </div>
+                    <div style="height: 10px; width: 100%; background: rgba(255,255,255,0.05); margin-top: 1rem; border-radius: 4px;"></div>
+                    <div style="height: 10px; width: 80%; background: rgba(255,255,255,0.05); margin-top: 0.5rem; border-radius: 4px;"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.flow-node').forEach(node => {
+            observer.observe(node);
+        });
+
+        // Dynamic Arrow/Path adjustment could be added here for complex flows
+    </script>
+</body>
+</html>

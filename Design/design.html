@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechSphere | Design System & Architecture</title>
+    <link rel="stylesheet" href="design.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="#" class="logo">TechSphere</a>
+            <div class="search-container">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search projects, people, or questions...">
+            </div>
+        </div>
+        <div class="nav-right">
+            <div class="nav-icon" title="Notifications">
+                🔔
+                <span class="notification-badge">3</span>
+            </div>
+            <div class="nav-icon" title="Messages">💬</div>
+            <div class="user-profile">
+                <div class="user-avatar">JD</div>
+                <span class="user-name">John Doe</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="design-doc">
+        <header>
+            <h1>TechSphere</h1>
+            <p>A unified ecosystem for the modern developer. Combining the social connectivity of Facebook, the professional reach of LinkedIn, and the technical depth of StackOverflow.</p>
+            <div class="color-swatch" style="justify-content: center; margin-top: 2rem;">
+                <div class="swatch" style="background: #10b981;" title="Primary Green"></div>
+                <div class="swatch" style="background: #0f172a;" title="Background Main"></div>
+                <div class="swatch" style="background: #1e293b;" title="Card Background"></div>
+                <div class="swatch" style="background: #334155;" title="Border/Muted"></div>
+            </div>
+        </header>
+
+        <!-- Vision Section -->
+        <section class="section">
+            <div class="section-title">
+                <span class="badge">VISION</span>
+                <h2>The Developer's Home</h2>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <h3>Social Connectivity</h3>
+                    <p>Real-time interaction through a dynamic feed. Share thoughts, quick updates, and tech memes just like Facebook, but curated for the tech community.</p>
+                    <ul class="features-list">
+                        <li>Infinite scroll feed</li>
+                        <li>Reaction system (Tech-themed)</li>
+                        <li>Real-time commenting</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Professional Growth</h3>
+                    <p>Showcase projects in a high-fidelity portfolio. Recruiters and peers can view live code, videos, and project architecture in a LinkedIn-style professional environment.</p>
+                    <ul class="features-list">
+                        <li>Project cards with tech stacks</li>
+                        <li>Video demonstrations</li>
+                        <li>Skill verification badges</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Technical Learning</h3>
+                    <p>A StackOverflow-inspired Q&A system integrated directly with user profiles. Share knowledge, solve bugs, and earn reputation within the community.</p>
+                    <ul class="features-list">
+                        <li>Embedded code editor in posts</li>
+                        <li>Syntax highlighting</li>
+                        <li>Solution marking system</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Global Layout Specification -->
+        <section class="section">
+            <div class="section-title">
+                <span class="badge">LAYOUT</span>
+                <h2>Global Architecture Diagram</h2>
+            </div>
+            <p style="margin-bottom: 2rem; color: var(--text-muted);">The following layout is consistent across <strong>every page</strong> of the platform, ensuring a familiar and efficient user experience.</p>
+            
+            <div style="background: var(--bg-card); padding: 2rem; border-radius: 1.5rem; border: 1px solid var(--border); position: relative;">
+                <!-- Legend -->
+                <div style="display: flex; gap: 2rem; margin-bottom: 2rem; font-size: 0.8rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;"><div style="width: 12px; height: 12px; background: rgba(16, 185, 129, 0.3); border: 1px solid var(--primary);"></div> Global Navbar</div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;"><div style="width: 12px; height: 12px; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border);"></div> Sidebar</div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;"><div style="width: 12px; height: 12px; background: #000; border: 1px solid #334155;"></div> Content Area</div>
+                </div>
+
+                <div style="display: grid; grid-template-rows: 40px 1fr; gap: 10px; height: 300px; border: 2px solid #334155; border-radius: 10px; overflow: hidden; padding: 10px;">
+                    <!-- Navbar Mock -->
+                    <div style="background: rgba(16, 185, 129, 0.2); border: 1px solid var(--primary); border-radius: 5px; display: flex; align-items: center; padding: 0 10px;">
+                        <div style="width: 60px; height: 6px; background: var(--primary); border-radius: 3px;"></div>
+                        <div style="width: 100px; height: 16px; background: rgba(255,255,255,0.1); border-radius: 10px; margin-left: 20px;"></div>
+                        <div style="width: 20px; height: 20px; background: var(--primary-dark); border-radius: 50%; margin-left: auto;"></div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 80px 1fr; gap: 10px;">
+                        <!-- Sidebar Mock -->
+                        <div style="background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); border-radius: 5px; padding: 10px;">
+                            <div style="height: 6px; background: #334155; margin-bottom: 8px;"></div>
+                            <div style="height: 6px; background: #334155; margin-bottom: 8px;"></div>
+                            <div style="height: 6px; background: #334155;"></div>
+                        </div>
+                        <!-- Content Mock -->
+                        <div style="background: #000; border: 1px solid #334155; border-radius: 5px; display: flex; align-items: center; justify-content: center;">
+                            <span style="color: #334155; font-size: 0.8rem;">Dynamic Page Content</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page Architecture -->
+        <section class="section">
+            <div class="section-title">
+                <span class="badge">PAGES</span>
+                <h2>Platform Architecture</h2>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="page-desc">
+                <h4>Dashboard / Home Feed</h4>
+                <p>The central hub of TechSphere. This is where users land. It features a three-column layout designed for maximum engagement.</p>
+                <div class="mockup-container">
+                    <div>Navbar</div>
+                    <div class="mockup-nav">
+                        <div class="dot green"></div>
+                        <div style="background: #334155; width: 100px; height: 10px; border-radius: 5px;">TechSphere</div>
+                        <div style="background: #334155; width: 100px; height: 10px; border-radius: 5px;" class="search">Searchbar</div>
+                        <div style="background: #334155; width: 60px; height: 10px; border-radius: 5px; margin-left: auto;">Profile</div>
+                    </div>
+                    <div class="mockup-content">
+                        
+                        <div class="mockup-sidebar">
+                            <h5>Sidebar</h5>
+                            <div style="margin: 10px; height: 10px; background: #334155; border-radius: 5px;"></div>
+                            <div style="margin: 10px; height: 10px; background: #334155; border-radius: 5px;"></div>
+                            <div style="margin: 10px; height: 10px; background: #334155; border-radius: 5px;"></div>
+                        </div>
+                        <div class="mockup-feed">
+                            <div style="background: #334155; height: 40px; border-radius: 5px; margin-bottom: 10px;"></div>
+                            <div class="mockup-post"></div>
+                            <div class="mockup-post"></div>
+                            <div class="mockup-post"></div>
+                        </div>
+                        <div class="mockup-right">
+                            <div style="margin: 10px; height: 40px; background: #334155; border-radius: 5px;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid" style="margin-top: 2rem;">
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--primary);">Left Sidebar</h3>
+                        <p>Navigation links: Dashboard, Projects, Q&A, Learning, Profile, Messages,AI and Communities. Also shows quick stats like 'Reputation' and 'Profile Strength'.</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--primary);">Main Feed</h3>
+                        <p>The core stream. Posts can be categorized as 'General', 'Project Show', or 'Question'. Users can toggle filters to see specific types of content.</p>
+                    </div>
+                    <div>
+                        <h3 style="font-size: 1.1rem; color: var(--primary);">Right Panel</h3>
+                        <p>Trending hashtags, suggested tech groups, and 'Active Pair Programmers' online.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Projects Page -->
+            <div class="page-desc">
+                <h4>Project Showcase & Collaboration Hub</h4>
+                <p>The Projects page is a dual-purpose environment: it acts as a personal portfolio and a collaborative workspace.</p>
+                
+                <div class="grid">
+                    <!-- Personal Portfolio Section -->
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="status-badge status-complete">Completed</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Personal</span>
+                        </div>
+                        <div style="height: 100px; background: #0f172a; border-radius: 1rem; margin-bottom: 1rem; display: flex; align-items: center; justify-content: center; border: 1px dashed var(--primary);">
+                            <span style="color: var(--primary); font-size: 0.8rem;">Project Media</span>
+                        </div>
+                        <h3 style="font-size: 1.2rem;">AI Code Optimizer</h3>
+                        <p>A tool that uses LLMs to optimize React components for performance.</p>
+                        <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                            <span style="font-size: 0.6rem; background: #111; padding: 2px 6px; border-radius: 4px;">Python</span>
+                            <span style="font-size: 0.6rem; background: #111; padding: 2px 6px; border-radius: 4px;">React</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="status-badge status-current">In Progress</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Team Alpha</span>
+                        </div>
+                        <div class="progress-track">
+                            <div class="progress-fill" style="width: 65%;"></div>
+                        </div>
+                        <h3 style="font-size: 1.2rem;">TechSphere Mobile</h3>
+                        <div style="display: flex; align-items: center; gap: 1rem; margin-top: 1rem;">
+                            <div class="team-avatars">
+                                <div class="team-avatar" style="background: #10b981;">JD</div>
+                                <div class="team-avatar" style="background: #3b82f6;">AM</div>
+                                <div class="team-avatar" style="background: #f59e0b;">+2</div>
+                            </div>
+                            <span style="font-size: 0.8rem; color: var(--text-muted);">65% Complete</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <span class="status-badge status-incomplete">Incomplete</span>
+                            <span style="color: var(--text-muted); font-size: 0.8rem;">Draft</span>
+                        </div>
+                        <h3 style="font-size: 1.2rem;">Crypto Dashboard</h3>
+                        <p>Paused due to API changes. Seeking collaborators to help with Web3 integration.</p>
+                        <button style="width: 100%; padding: 0.5rem; background: var(--accent-glow); border: 1px solid var(--primary); color: var(--primary); border-radius: 8px; font-weight: 600; cursor: pointer;">Find Collaborators</button>
+                    </div>
+                </div>
+
+                <div class="page-desc" style="margin-top: 3rem; background: rgba(255,255,255,0.02);">
+                    <h4>Collaboration Features & Logic</h4>
+                    <div class="grid">
+                        <div>
+                            <h3 style="font-size: 1.1rem; color: var(--primary);">Team Progress & Tracking</h3>
+                            <p>Real-time progress bars synced with GitHub commits or Jira-style task boards. Members can see exactly what stage the project is in (UI Design, Backend, Testing, etc.).</p>
+                            <ul class="features-list">
+                                <li><strong>Milestones:</strong> Define specific goals for the team.</li>
+                                <li><strong>Activity Log:</strong> A stream of who did what and when.</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; color: var(--primary);">Integrated Chat</h3>
+                            <p>Dedicated project channels. Chat with the entire team or click an avatar to initiate a private DM. Supports code snippet sharing and file pinning.</p>
+                            <div class="chat-bubble-mini">"Check out the new API endpoint."</div>
+                            <div class="chat-bubble-mini" style="margin-left: 20px; border-color: var(--primary-dark);">"Looking good! Merging now."</div>
+                        </div>
+                        <div>
+                            <h3 style="font-size: 1.1rem; color: var(--primary);">Group Formation</h3>
+                            <p>Users can 'Form a Group' around a specific tech stack or goal. These groups have their own mini-feeds, project boards, and repositories.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Profile Page -->
+            <div class="page-desc">
+                <h4>User Profile / Digital Portfolio</h4>
+                <p>The profile is a hybrid of a professional resume and a dynamic contribution dashboard.</p>
+
+                <!-- Profile Header Section -->
+                <div class="profile-header">
+                    <div class="profile-banner"></div>
+                    <div class="profile-info-bar">
+                        <div class="profile-avatar-large">
+                            <div style="width: 100%; height: 100%; background: #222; display: flex; align-items: center; justify-content: center; font-size: 3rem;">JD</div>
+                        </div>
+                        <div style="flex: 1;">
+                            <h2 style="font-size: 2.5rem; margin-bottom: 0.25rem;">John Doe</h2>
+                            <p style="color: var(--text-muted);">Senior Full Stack Engineer @ TechSphere • San Francisco</p>
+                        </div>
+                        <div class="profile-actions">
+                            <button class="btn-profile primary">Follow</button>
+                            <button class="btn-profile">Message</button>
+                            <button class="btn-profile" style="border-color: var(--primary);">Edit Layout</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 350px 1fr; gap: 3rem;">
+                    <!-- Left Column (About & Meta) -->
+                    <div>
+                        <div class="card" style="margin-bottom: 2rem;">
+                            <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">About Me</h3>
+                            <p style="font-size: 0.9rem;">Passionate about building scalable web applications and mentoring junior developers. Core contributor to several open-source projects.</p>
+                        </div>
+                        
+                        <div class="sidebar-widget">
+                            <h4 style="font-size: 1rem; margin-bottom: 1rem;">Experience Level</h4>
+                            <span class="status-badge status-complete" style="background: var(--accent-glow);">Senior Developer</span>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h4 style="font-size: 1rem; margin-bottom: 1rem;">Technical Skills</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span class="tag-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;">React</span>
+                                <span class="tag-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;">TypeScript</span>
+                                <span class="tag-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;">Node.js</span>
+                                <span class="tag-pill" style="background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;">AWS</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-widget">
+                            <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Reputation</h4>
+                            <div style="font-size: 2rem; font-weight: 800; color: var(--primary);">4,820 <span style="font-size: 0.8rem; color: var(--text-muted); font-weight: 400;">Points</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Main Column (Content Tabs) -->
+                    <div>
+                        <div class="qa-tabs">
+                            <div class="qa-tab active">Overview</div>
+                            <div class="qa-tab">Projects</div>
+                            <div class="qa-tab">Posts</div>
+                            <div class="qa-tab">Q&A</div>
+                            <div class="qa-tab">Resume</div>
+                        </div>
+
+                        <div class="grid" style="grid-template-columns: 1fr; gap: 1.5rem;">
+                            <div class="card">
+                                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                                    <h3 style="font-size: 1.2rem; color: var(--primary-light);">Project: TaskMaster Pro</h3>
+                                    <div style="display: flex; gap: 1rem;">
+                                        <span style="font-size: 0.8rem; color: var(--text-muted);">🔗 GitHub</span>
+                                        <span style="font-size: 0.8rem; color: var(--primary);">🌐 Live Demo</span>
+                                    </div>
+                                </div>
+                                <p style="font-size: 0.9rem; margin-bottom: 1rem;">A productivity app for teams with real-time sync and data visualization.</p>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <span class="tag-pill">React</span>
+                                    <span class="tag-pill">Firebase</span>
+                                    <span class="tag-pill">Chart.js</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Customization Mode Preview -->
+                <div style="margin-top: 5rem; border-top: 2px dashed var(--border); padding-top: 3rem;">
+                    <h4 style="color: var(--primary); margin-bottom: 2rem;">Platform Feature: Layout Customization</h4>
+                    <p style="margin-bottom: 2rem;">Users can enter "Edit Mode" to rearrange their profile blocks via a drag-and-drop interface.</p>
+                    
+                    <div class="grid">
+                        <div class="card edit-mode-overlay">
+                            <div class="edit-handle">✥</div>
+                            <h3>Pinned Project</h3>
+                            <p>Drag this block to move it to a different position in your overview.</p>
+                        </div>
+                        <div class="card edit-mode-overlay">
+                            <div class="edit-handle">✥</div>
+                            <h3>Skills List</h3>
+                            <p>Toggle visibility or resize this widget to fit your profile aesthetic.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kid-friendly Explanation -->
+                <div class="kid-box">
+                    <h3 style="color: var(--primary); margin-bottom: 1rem;">Hey Buddy! Here is how your Profile works:</h3>
+                    <p style="font-size: 1.1rem; line-height: 1.8;">
+                        Think of your <strong>Profile</strong> like your very own <strong>Super-Hero Base!</strong> 🏰<br><br>
+                        1. <strong>The Banner & Avatar:</strong> This is your hero costume and your secret hideout's logo at the top!<br>
+                        2. <strong>Skills & Reputation:</strong> These are your <strong>Power-Ups!</strong> The more you help people, the more points you get, like leveling up in a game. 🎮<br>
+                        3. <strong>Projects:</strong> These are the cool Lego sets or robots you've built that you want to show your friends.<br>
+                        4. <strong>The "Magic Move" Button:</strong> See that "Edit Layout" button? When you click it, the whole page becomes like a <strong>giant puzzle!</strong> You can grab your photos, your text, and your projects and slide them around until they look just right. It's like moving furniture in your room but way easier! ✨
+                    </p>
+                </div>
+            </div>
+
+            <!-- Q&A Page -->
+            <div class="page-desc">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <div>
+                        <h4>Community Q&A / Knowledge Hub</h4>
+                        <p>A Stack Overflow inspired ecosystem designed for high-quality technical knowledge exchange.</p>
+                    </div>
+                    <button class="btn-violet">Ask a Question</button>
+                </div>
+
+                <div class="grid" style="grid-template-columns: 1fr 300px; gap: 3rem;">
+                    <!-- Main Q&A Column -->
+                    <div>
+                        <div class="qa-tabs">
+                            <div class="qa-tab active">Top Questions</div>
+                            <div class="qa-tab">Newest Questions</div>
+                            <div class="qa-tab">Unanswered</div>
+                        </div>
+
+                        <!-- Question Listing Card -->
+                        <div class="card" style="margin-bottom: 1.5rem; display: flex; gap: 1.5rem; padding: 1.5rem;">
+                            <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                                <div class="qa-stat-box">
+                                    <span style="font-weight: 700;">12</span>
+                                    <span>votes</span>
+                                </div>
+                                <div class="qa-stat-box accepted">
+                                    <span style="font-weight: 700;">5</span>
+                                    <span>answers</span>
+                                </div>
+                                <div class="qa-stat-box" style="color: var(--text-muted);">
+                                    <span>1.2k views</span>
+                                </div>
+                            </div>
+                            <div style="flex: 1;">
+                                <h3 style="font-size: 1.2rem; margin-bottom: 0.5rem; color: var(--primary-light);">How to handle race conditions in React useEffect?</h3>
+                                <p style="font-size: 0.9rem; margin-bottom: 1rem;">I'm fetching data based on a prop, but sometimes the previous request finishes after the new one...</p>
+                                <div style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div style="display: flex; gap: 0.5rem;">
+                                        <span class="tag-pill">React</span>
+                                        <span class="tag-pill">Hooks</span>
+                                        <span class="tag-pill">API</span>
+                                    </div>
+                                    <span style="font-size: 0.75rem; color: var(--text-muted);">Asked by <strong style="color: var(--primary);">AlexDev</strong> • 2h ago</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Single Question Detail View Mockup -->
+                        <div style="margin-top: 4rem; padding-top: 2rem; border-top: 2px dashed var(--border);">
+                            <h4 style="color: var(--primary); margin-bottom: 2rem;">Component: Single Question Detail</h4>
+                            <div class="card" style="background: var(--bg-sidebar);">
+                                <div style="display: flex; gap: 1.5rem;">
+                                    <div style="display: flex; flex-direction: column; align-items: center; gap: 0.5rem;">
+                                        <span style="font-size: 1.5rem; color: var(--text-muted); cursor: pointer;">▲</span>
+                                        <span style="font-size: 1.2rem; font-weight: 800;">42</span>
+                                        <span style="font-size: 1.5rem; color: var(--text-muted); cursor: pointer;">▼</span>
+                                    </div>
+                                    <div style="flex: 1;">
+                                        <p style="margin-bottom: 1.5rem;">The following code snippet demonstrates the optimized way to handle the WebSocket connection...</p>
+                                        <div style="background: #000; padding: 1.5rem; border-radius: 0.75rem; font-family: monospace; font-size: 0.9rem; border-left: 4px solid var(--primary); margin-bottom: 2rem;">
+                                            <span style="color: #c678dd;">const</span> socket = <span style="color: #61afef;">useMemo</span>(() => <span style="color: #61afef;">io</span>(URL), [URL]);
+                                        </div>
+                                        
+                                        <div style="border-top: 1px solid var(--border); padding-top: 2rem;">
+                                            <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+                                                <span style="color: var(--primary); font-size: 1.5rem;">✔</span>
+                                                <h4 style="margin: 0;">Accepted Answer</h4>
+                                            </div>
+                                            <p style="font-size: 0.9rem; color: var(--text-muted);">This is exactly what I was looking for. The useMemo hook prevents unnecessary reconnections.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar Widgets -->
+                    <div>
+                        <div class="sidebar-widget">
+                            <h4 style="margin-bottom: 1rem; font-size: 1rem;">Hot Tags</h4>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                <span class="tag-pill" style="padding: 4px 10px; font-size: 0.8rem;">AI</span>
+                                <span class="tag-pill" style="padding: 4px 10px; font-size: 0.8rem;">Tailwind</span>
+                                <span class="tag-pill" style="padding: 4px 10px; font-size: 0.8rem;">Node.js</span>
+                                <span class="tag-pill" style="padding: 4px 10px; font-size: 0.8rem;">Typescript</span>
+                            </div>
+                        </div>
+                        <div class="sidebar-widget">
+                            <h4 style="margin-bottom: 1rem; font-size: 1rem;">Top Contributors</h4>
+                            <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--primary);"></div>
+                                    <div style="flex: 1; font-size: 0.85rem;">DevMaster</div>
+                                    <div style="font-weight: 700; color: var(--primary); font-size: 0.8rem;">2.4k</div>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                    <div style="width: 30px; height: 30px; border-radius: 50%; background: var(--accent-violet);"></div>
+                                    <div style="flex: 1; font-size: 0.85rem;">CodeQueen</div>
+                                    <div style="font-weight: 700; color: var(--primary); font-size: 0.8rem;">1.8k</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI & Messaging -->
+            <div class="grid">
+                <div class="card">
+                    <h3>AI Assistant (Spheron)</h3>
+                    <p>A floating AI companion available on every page. Helps with debugging code, summarizing threads, and suggesting learning paths.</p>
+                    <ul class="features-list">
+                        <li>Real-time code analysis</li>
+                        <li>Automated Q&A drafting</li>
+                        <li>Floating interactive bubble</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Direct Messaging</h3>
+                    <p>LinkedIn-style real-time messaging for networking and project collaborations. Supports code snippets and file sharing.</p>
+                    <ul class="features-list">
+                        <li>Socket-based chat</li>
+                        <li>Shared project workspace</li>
+                        <li>Encrypted communication</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Post Creation Design -->
+        <section class="section">
+            <div class="section-title">
+                <span class="badge">COMPONENTS</span>
+                <h2>Advanced Post Creation</h2>
+            </div>
+            <div class="card" style="max-width: 800px; margin: 0 auto; background: var(--bg-sidebar);">
+                <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 1.5rem;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary);"></div>
+                    <div style="flex: 1; background: #1e293b; border-radius: 20px; padding: 10px 20px; color: var(--text-muted);">What's on your mind, Dev?</div>
+                </div>
+                <div style="display: flex; gap: 2rem; border-top: 1px solid var(--border); padding-top: 1rem; justify-content: center;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: var(--primary-light); cursor: pointer;">
+                        <span style="font-size: 1.2rem;">📷</span> Image
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #61afef; cursor: pointer;">
+                        <span style="font-size: 1.2rem;">🎥</span> Video
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 0.5rem; color: #e5c07b; cursor: pointer;">
+                        <span style="font-size: 1.2rem;">&lt;/&gt;</span> Code
+                    </div>
+                </div>
+                <div style="margin-top: 1.5rem; background: #000; border-radius: 0.5rem; padding: 1rem; display: none;" id="code-editor-preview">
+                    <!-- This would be the small code editor -->
+                    <div style="color: #abb2bf; font-family: monospace;">
+                        <span style="color: #e06c75;">function</span> <span style="color: #61afef;">helloWorld</span>() {<br>
+                        &nbsp;&nbsp;console.<span style="color: #61afef;">log</span>(<span style="color: #98c379;">"Welcome to TechSphere!"</span>);<br>
+                        }
+                    </div>
+                </div>
+            </div>
+            <p style="text-align: center; margin-top: 2rem; color: var(--text-muted);">The post creator allows seamless switching between text, media, and a lightweight Monaco-based code editor for sharing snippets instantly.</p>
+        </section>
+
+        <footer>
+            <div style="text-align: center; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 4rem;">
+                <p>&copy; 2026 TechSphere Design System. Built for the Tech Community.</p>
+                <div style="margin-top: 1rem; font-size: 0.8rem;">
+                    <span>Clean</span> &bull; <span>Professional</span> &bull; <span>Green</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</body>
+</html>
